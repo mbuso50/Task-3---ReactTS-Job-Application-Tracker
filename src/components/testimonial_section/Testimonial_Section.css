@@ -1,0 +1,209 @@
+.testimonial-section {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 4rem 5%;
+  background: #f8f9fa;
+  text-align: center;
+}
+
+.testimonial-header {
+  max-width: 800px;
+  margin: 0 auto 3.75rem;
+}
+
+.testimonial-subheading {
+  color: #3b82f6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.0625rem;
+}
+
+.testimonial-title {
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.testimonial-description {
+  color: #666;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+.testimonial-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22.5rem), 1fr));
+  justify-content: center;
+  gap: 1.875rem;
+  margin-top: 3.75rem;
+  padding: 0 1rem;
+}
+
+.testimonial-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 22.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: left;
+  box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 0 auto;
+}
+
+.testimonial-card:focus-within,
+.testimonial-card:hover {
+  transform: translateY(-0.3125rem);
+  box-shadow: 0 0.9375rem 2.1875rem rgba(0, 0, 0, 0.1);
+  outline: 0.125rem solid #3b82f6;
+  outline-offset: 0.125rem;
+}
+
+.testimonial-quote {
+  color: #1a1a1a;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.6;
+  position: relative;
+  margin-top: 1.25rem;
+}
+
+.testimonial-quote::before {
+  content: '"';
+  font-size: 3rem;
+  color: #3b82f6;
+  opacity: 0.2;
+  position: absolute;
+  top: -1.25rem;
+  left: -0.9375rem;
+}
+
+.testimonial-user {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: auto;
+}
+
+.testimonial-avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0.1875rem solid #e0e7ff;
+}
+
+.testimonial-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-user-name {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-user-role {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.testimonial-rating {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.star-icon {
+  color: #fbbf24;
+}
+
+/* Accessibility improvements */
+.testimonial-card a:focus {
+  outline: 0.125rem solid #3b82f6;
+  outline-offset: 0.125rem;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card {
+    transition: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .testimonial-section {
+    background: #1a1a1a;
+  }
+  
+  .testimonial-card {
+    background: #2d2d2d;
+  }
+  
+  .testimonial-title,
+  .testimonial-quote,
+  .testimonial-user-name {
+    color: #f8f9fa;
+  }
+  
+  .testimonial-description,
+  .testimonial-user-role {
+    color: #a1a1a1;
+  }
+}
+
+/* Mobile-first responsive adjustments */
+@media (max-width: 48rem) {
+  .testimonial-section {
+    padding: 2.5rem 5%;
+  }
+  
+  .testimonial-header {
+    margin-bottom: 2.5rem;
+  }
+  
+  .testimonial-cards {
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  
+  .testimonial-card {
+    padding: 1.5rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .testimonial-section {
+    padding: 1rem !important;
+    background: white !important;
+  }
+  
+  .testimonial-card {
+    box-shadow: none !important;
+    border: 0.0625rem solid #ddd !important;
+    page-break-inside: avoid;
+  }
+}
