@@ -1,15 +1,18 @@
 import React from 'react';
 import './herosecton.css';
 import { FaSearch, FaUserTie, FaArrowRight } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
 const HeroSection: React.FC = () => {
+    const navigate = useNavigate();
+
     return (
         <section className="hero-container">
-            {/* Decorative elements */}
+
             <div className="hero-circle circle-1"></div>
             <div className="hero-circle circle-2"></div>
 
-            {/* Content */}
+
             <div className="hero-content">
                 <h2 className="hero-subheading">Find Your Dream Job</h2>
                 <h1 className="hero-heading">
@@ -22,10 +25,16 @@ const HeroSection: React.FC = () => {
                 </p>
 
                 <div className="hero-buttons">
-                    <button className="hero-btn btn-primary">
+                    <button
+                        className="hero-btn btn-primary"
+                        onClick={() => navigate('/jobs')}
+                    >
                         <FaSearch /> Find Jobs <FaArrowRight />
                     </button>
-                    <button className="hero-btn btn-secondary">
+                    <button
+                        className="hero-btn btn-secondary"
+                        onClick={() => navigate('/post-job')}
+                    >
                         <FaUserTie /> For Employers
                     </button>
                 </div>
@@ -46,12 +55,12 @@ const HeroSection: React.FC = () => {
                 </div>
             </div>
 
-            {/* Image */}
+
             <div className="hero-image-container">
                 <img
                     className="hero-image"
-                    src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                    alt="Happy professionals at work"
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                    alt="Diverse professionals collaborating at a table"
                 />
             </div>
         </section>

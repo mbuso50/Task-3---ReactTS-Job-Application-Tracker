@@ -1,6 +1,6 @@
-import React from 'react';
 import './tineline_section.css';
-import { FaArrowRight, FaBriefcase, FaUserTie, FaSearch, FaCheckCircle } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
 const timelineItems = [
     {
@@ -11,7 +11,9 @@ const timelineItems = [
         description: "Build a professional profile highlighting your experience, skills, and career goals. Our platform helps you stand out to top employers.",
         image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
         primaryAction: "Get Started",
-        secondaryAction: "Learn More"
+        secondaryAction: "Learn More",
+        primaryPath: "/register",
+        secondaryPath: "/resources"
     },
     {
         id: 2,
@@ -21,7 +23,9 @@ const timelineItems = [
         description: "Our AI-powered matching system connects you with relevant job opportunities based on your profile and preferences.",
         image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
         primaryAction: "Browse Jobs",
-        secondaryAction: "How It Works"
+        secondaryAction: "How It Works",
+        primaryPath: "/jobs",
+        secondaryPath: "/landing"
     },
     {
         id: 3,
@@ -31,7 +35,9 @@ const timelineItems = [
         description: "Apply to jobs quickly with your pre-filled profile. Track all your applications in one place.",
         image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
         primaryAction: "Apply Now",
-        secondaryAction: "Application Tips"
+        secondaryAction: "Application Tips",
+        primaryPath: "/jobs",
+        secondaryPath: "/resources"
     },
     {
         id: 4,
@@ -41,11 +47,15 @@ const timelineItems = [
         description: "Get hired faster with our interview preparation tools and negotiation guidance to secure the best offer.",
         image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
         primaryAction: "Success Stories",
-        secondaryAction: "Career Resources"
+        secondaryAction: "Career Resources",
+        primaryPath: "/dashboard",
+        secondaryPath: "/resources"
     }
 ];
 
 const TimelineSection = () => {
+    const navigate = useNavigate();
+
     return (
         <section className="timeline-section">
             <div className="timeline-header">
@@ -68,10 +78,16 @@ const TimelineSection = () => {
                                 <p className="timeline-item-subtitle">{item.subtitle}</p>
                                 <p className="timeline-item-description">{item.description}</p>
                                 <div className="timeline-actions">
-                                    <button className="timeline-button outline">
+                                    <button
+                                        className="timeline-button outline"
+                                        onClick={() => navigate(item.secondaryPath)}
+                                    >
                                         {item.secondaryAction}
                                     </button>
-                                    <button className="timeline-button primary">
+                                    <button
+                                        className="timeline-button primary"
+                                        onClick={() => navigate(item.primaryPath)}
+                                    >
                                         {item.primaryAction} <FaArrowRight />
                                     </button>
                                 </div>

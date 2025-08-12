@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import './4040_page.css';
-import Navbar from '../../components/navbar/navbar';
+import Navbar from '../../sections/navbar/navbar';
 import Footer from '../../components/footer/footer';
 
 function NotFound() {
@@ -20,13 +20,13 @@ function NotFound() {
                     <div className="not-found-actions">
                         <button
                             className="not-found-button primary"
-                            onClick={() => navigate(-1)} // Go back to previous page
+                            onClick={() => navigate(-1)}
                         >
                             Go Back
                         </button>
                         <button
                             className="not-found-button secondary"
-                            onClick={() => navigate('/')} // Go to home page
+                            onClick={() => navigate('/')}
                         >
                             Return Home
                         </button>

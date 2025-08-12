@@ -1,4 +1,4 @@
-import React from 'react';
+
 import './tranding_section.css';
 import { FaBriefcase, FaUserTie, FaChartLine, FaBuilding } from 'react-icons/fa';
 

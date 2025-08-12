@@ -1,13 +1,16 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { validateRegistration } from '../../../validation/validation';
-import type { FormErrors } from '../../../validation/validation';
-import './registration.css';
 import { FaArrowLeft, FaCheck, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { validateRegistration } from '../../../validation/validation';
+import type { FormErrors, RegistrationFormProps } from '../../../validation/validation';
+import './registration.css';
 
-export const Registration: React.FC = () => {
-    const navigate = useNavigate();
-    const [formData, setFormData] = useState({
+export const Registration = ({
+    onRegistration,
+    loading,
+    error,
+    onNavigateToLogin
+}: RegistrationFormProps) => {
+    const [user, setUser] = useState({
         fullName: "",
         email: "",
         password: "",
@@ -15,74 +18,60 @@ export const Registration: React.FC = () => {
     });
 
     const [errors, setErrors] = useState<FormErrors>({});
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [submitSuccess, setSubmitSuccess] = useState(false);
-    const [showPassword, setShowPassword] = useState(false);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [success, setSuccess] = useState(false);
+    const [showPasswords, setShowPasswords] = useState({
+        password: false,
+        confirmPassword: false
+    });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+        setUser(prev => ({ ...prev, [name]: value }));
 
         if (errors[name]) {
-            setErrors(prev => {
-                const newErrors = { ...prev };
-                delete newErrors[name];
-                return newErrors;
-            });
+            const newErrors = { ...errors };
+            delete newErrors[name];
+            setErrors(newErrors);
         }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const validationErrors = validateRegistration(formData);
-        setErrors(validationErrors);
+        const validationErrors = validateRegistration(user);
+        if (Object.keys(validationErrors).length > 0) {
+            return setErrors(validationErrors);
+        }
 
-        if (Object.keys(validationErrors).length === 0) {
-            setIsSubmitting(true);
-            try {
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                setSubmitSuccess(true);
-                setTimeout(() => navigate("/login", { state: { registrationSuccess: true } }), 2000);
-            } catch (error) {
-                setErrors({ submit: "Registration failed. Please try again." });
-            } finally {
-                setIsSubmitting(false);
-            }
+        try {
+            await onRegistration({
+                fullName: user.fullName,
+                email: user.email,
+                password: user.password
+            });
+            setSuccess(true);
+        } catch (error) {
+            setErrors({ submit: "Registration failed. Please try again." });
         }
     };
 
-    const navigateToLogin = () => {
-        navigate("/login");
+    const togglePassword = (field: 'password' | 'confirmPassword') => {
+        setShowPasswords(prev => ({ ...prev, [field]: !prev[field] }));
     };
 
-    const togglePasswordVisibility = () => {
-        setShowPassword(!showPassword);
-    };
-
-    const toggleConfirmPasswordVisibility = () => {
-        setShowConfirmPassword(!showConfirmPassword);
-    };
-
-    if (submitSuccess) {
+    if (success) {
         return (
             <div className="registration-container">
                 <div className="registration-background"></div>
                 <div className="registration-form">
                     <div className="registration-success">
-                        <div className="success-icon">
-                            <FaCheck />
-                        </div>
-                        <h2>Registration Successful!</h2>
-                        <p>Thank you for registering. You can now log in to your account.</p>
+                        <FaCheck className="success-icon" />
+                        <h2>Account Created!</h2>
+                        <p>You can now log in with your credentials</p>
                         <button
                             className="registration-button"
-                            onClick={navigateToLogin}
+                            onClick={onNavigateToLogin}
                         >
-                            Go to Login
+                            Continue to Login
                         </button>
                     </div>
                 </div>
@@ -98,116 +87,96 @@ export const Registration: React.FC = () => {
                     <button
                         type="button"
                         className="back-button"
-                        onClick={navigateToLogin}
+                        onClick={onNavigateToLogin}
                     >
                         <FaArrowLeft />
                     </button>
-                    <h1 className="registration-title">Create Account</h1>
-                    <p className="registration-subtitle">Join our community today</p>
+                    <h1>Create Account</h1>
+                    <p>Join our community today</p>
                 </div>
 
-                {errors.submit && (
-                    <div className="registration-error-message" role="alert">
-                        {errors.submit}
+                {(errors.submit || error) && (
+                    <div className="registration-error-message">
+                        {errors.submit || error}
                     </div>
                 )}
 
                 <div className="form-group">
-                    <label htmlFor="fullName" className="registration-label">
-                        Full Name
-                    </label>
+                    <label>Full Name</label>
                     <input
-                        id="fullName"
                         name="fullName"
                         type="text"
-                        className={`registration-input ${errors.fullName ? 'input-error' : ''}`}
-                        placeholder="Enter your full name"
-                        value={formData.fullName}
+                        className={errors.fullName ? 'input-error' : ''}
+                        placeholder="Your full name"
+                        value={user.fullName}
                         onChange={handleChange}
                     />
-                    {errors.fullName && (
-                        <span className="error-message">{errors.fullName}</span>
-                    )}
+                    {errors.fullName && <span className="error-message">{errors.fullName}</span>}
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="email" className="registration-label">
-                        Email
-                    </label>
+                    <label>Email</label>
                     <input
-                        id="email"
                         name="email"
                         type="email"
-                        className={`registration-input ${errors.email ? 'input-error' : ''}`}
-                        placeholder="Enter your email"
-                        value={formData.email}
+                        className={errors.email ? 'input-error' : ''}
+                        placeholder="your@email.com"
+                        value={user.email}
                         onChange={handleChange}
                     />
-                    {errors.email && (
-                        <span className="error-message">{errors.email}</span>
-                    )}
+                    {errors.email && <span className="error-message">{errors.email}</span>}
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="password" className="registration-label">
-                        Password
-                    </label>
+                    <label>Password</label>
                     <div className="password-input-container">
                         <input
-                            id="password"
                             name="password"
-                            type={showPassword ? "text" : "password"}
-                            className={`registration-input ${errors.password ? 'input-error' : ''}`}
-                            placeholder="Enter your password"
-                            value={formData.password}
+                            type={showPasswords.password ? "text" : "password"}
+                            className={errors.password ? 'input-error' : ''}
+                            placeholder="Create password"
+                            value={user.password}
                             onChange={handleChange}
                         />
                         <button
                             type="button"
                             className="password-toggle"
-                            onClick={togglePasswordVisibility}
+                            onClick={() => togglePassword('password')}
                         >
-                            {showPassword ? <FaEyeSlash /> : <FaEye />}
+                            {showPasswords.password ? <FaEyeSlash /> : <FaEye />}
                         </button>
                     </div>
-                    {errors.password && (
-                        <span className="error-message">{errors.password}</span>
-                    )}
+                    {errors.password && <span className="error-message">{errors.password}</span>}
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="confirmPassword" className="registration-label">
-                        Confirm Password
-                    </label>
+                    <label>Confirm Password</label>
                     <div className="password-input-container">
                         <input
-                            id="confirmPassword"
                             name="confirmPassword"
-                            type={showConfirmPassword ? "text" : "password"}
-                            className={`registration-input ${errors.confirmPassword ? 'input-error' : ''}`}
-                            placeholder="Confirm your password"
-                            value={formData.confirmPassword}
+                            type={showPasswords.confirmPassword ? "text" : "password"}
+                            className={errors.confirmPassword ? 'input-error' : ''}
+                            placeholder="Repeat password"
+                            value={user.confirmPassword}
                             onChange={handleChange}
                         />
                         <button
                             type="button"
                             className="password-toggle"
-                            onClick={toggleConfirmPasswordVisibility}
+                            onClick={() => togglePassword('confirmPassword')}
                         >
-                            {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                            {showPasswords.confirmPassword ? <FaEyeSlash /> : <FaEye />}
                         </button>
                     </div>
-                    {errors.confirmPassword && (
-                        <span className="error-message">{errors.confirmPassword}</span>
-                    )}
+                    {errors.confirmPassword && <span className="error-message">{errors.confirmPassword}</span>}
                 </div>
 
                 <button
                     type="submit"
                     className="registration-button"
-                    disabled={isSubmitting}
+                    disabled={loading}
                 >
-                    {isSubmitting ? "Processing..." : "Register"}
+                    {loading ? "Creating account..." : "Register"}
                 </button>
 
                 <div className="registration-footer">
@@ -215,9 +184,9 @@ export const Registration: React.FC = () => {
                     <button
                         type="button"
                         className="registration-link"
-                        onClick={navigateToLogin}
+                        onClick={onNavigateToLogin}
                     >
-                        Log in
+                        Sign in
                     </button>
                 </div>
             </form>

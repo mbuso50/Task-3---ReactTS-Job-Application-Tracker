@@ -1,22 +1,32 @@
-import { useNavigate, useLocation } from 'react-router-dom';
-import { LoginForm } from '../../components/auth/login_section/login_section';
-import type { LoginFormProps } from '../../validation/validation';
+import { useAuth } from '../../auth-services/UserContext';
+import { useNavigate } from 'react-router-dom';
+import LoginForm from '../../components/auth/login_section/login_section';
 
-export const LoginPage = () => {
+const LoginPage = () => {
+    const { login, loading: authLoading, error: authError } = useAuth();
     const navigate = useNavigate();
-    const location = useLocation();
 
-    const loginFormProps: LoginFormProps = {
-        onLoginSuccess: () => navigate('/dashboard'),
-        onNavigateToRegister: () => navigate('/register'),
-        onNavigateToForgotPassword: () => navigate('/forgot-password'),
-        resetEmailSent: location.state?.resetEmailSent,
-        registrationSuccess: location.state?.registrationSuccess
+    const handleLogin = async (email: string, password: string) => {
+        try {
+            const success = await login(email, password);
+            if (!success) {
+
+                console.log('Login failed');
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+        }
     };
 
     return (
-        <div className="auth-page-container">
-            <LoginForm {...loginFormProps} />
+        <div className="page-container">
+            <LoginForm
+                onLogin={handleLogin}
+                onNavigateToRegister={() => navigate('/register')}
+                onNavigateToForgotPassword={() => navigate('/forgot-password')}
+                isLoading={authLoading}
+                error={authError}
+            />
         </div>
     );
 };

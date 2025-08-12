@@ -4,23 +4,26 @@ import { validateLogin, clearFieldError } from '../../../validation/validation';
 import type { FormErrors } from '../../../validation/validation';
 import "./login_section.css";
 
-interface LoginFormProps {
-    onLoginSuccess?: () => void;
-    onNavigateToRegister?: () => void;
-    onNavigateToForgotPassword?: () => void;
+export interface LoginFormProps {
+    onLogin: (email: string, password: string) => Promise<void>;
+    onNavigateToRegister: () => void;
+    onNavigateToForgotPassword: () => void;
+    isLoading?: boolean;
+    error?: string | null;
 }
 
-export function LoginForm({
-    onLoginSuccess,
+export const LoginForm = ({
+    onLogin,
     onNavigateToRegister,
-    onNavigateToForgotPassword
-}: LoginFormProps) {
+    onNavigateToForgotPassword,
+    isLoading = false,
+    error = null
+}: LoginFormProps) => {
     const [formData, setFormData] = useState({
         email: "",
         password: ""
     });
     const [errors, setErrors] = useState<FormErrors>({});
-    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -40,16 +43,7 @@ export function LoginForm({
         setErrors(validationErrors);
 
         if (Object.keys(validationErrors).length === 0) {
-            setIsSubmitting(true);
-            try {
-                onLoginSuccess?.();
-            } catch (error) {
-                setErrors({
-                    submit: "Login failed. Please check your credentials and try again."
-                });
-            } finally {
-                setIsSubmitting(false);
-            }
+            await onLogin(formData.email, formData.password);
         }
     };
 
@@ -66,9 +60,9 @@ export function LoginForm({
                     <p className="login-subtitle">Sign in to access your account</p>
                 </div>
 
-                {errors.submit && (
+                {error && (
                     <div className="login-error-message" role="alert">
-                        {errors.submit}
+                        {error}
                     </div>
                 )}
 
@@ -84,6 +78,7 @@ export function LoginForm({
                         onChange={handleChange}
                         required
                     />
+                    {errors.email && <span className="error-message">{errors.email}</span>}
                 </div>
 
                 <div className="form-group">
@@ -98,41 +93,53 @@ export function LoginForm({
                         onChange={handleChange}
                         required
                     />
+                    {errors.password && <span className="error-message">{errors.password}</span>}
                 </div>
 
                 <button
                     type="submit"
                     className="login-button"
-                    disabled={isSubmitting}
+                    disabled={isLoading}
                 >
-                    <FaLock />
-                    {isSubmitting ? "Logging in..." : "Login"}
-                    <FaArrowRight />
+                    {isLoading ? (
+                        <>
+                            <div className="spinner"></div>
+                            Logging in...
+                        </>
+                    ) : (
+                        <>
+                            <FaLock />
+                            Login
+                            <FaArrowRight />
+                        </>
+                    )}
                 </button>
 
-                <div className="login-footer">
-                    Don't have an account?
-                    <button
-                        type="button"
-                        className="login-link"
-                        onClick={onNavigateToRegister}
-                    >
-                        Sign up
-                    </button>
-                </div>
-                <div className="login-footer">
-                    Forgot password?
-                    <button
-                        type="button"
-                        className="login-link"
-                        onClick={onNavigateToForgotPassword}
-                    >
-                        Reset it
-                    </button>
+                <div className="login-options">
+                    <div>
+                        Don't have an account?
+                        <button
+                            type="button"
+                            className="login-link"
+                            onClick={onNavigateToRegister}
+                        >
+                            Sign up
+                        </button>
+                    </div>
+                    <div>
+                        Forgot password?
+                        <button
+                            type="button"
+                            className="login-link"
+                            onClick={onNavigateToForgotPassword}
+                        >
+                            Reset it
+                        </button>
+                    </div>
                 </div>
 
                 <div className="social-login">
-                    <div className="social-divider">or continue with</div>
+                    <p>or continue with</p>
                     <div className="social-buttons">
                         <button type="button" className="social-button">
                             <FaGoogle /> Google
@@ -148,4 +155,6 @@ export function LoginForm({
             </form>
         </div>
     );
-}
+};
+
+export default LoginForm;

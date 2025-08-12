@@ -1,11 +1,23 @@
 import React, { useState } from 'react';
+import { useAuth } from '../../auth-services/UserContext';
 import { useNavigate } from 'react-router-dom';
 import './navbar.css';
+import '../../App.css';
 import { FaUser, FaBell, FaSearch, FaBars } from 'react-icons/fa';
+
+
+interface AppUser {
+    uid: string;
+    email?: string;
+    displayName?: string;
+    photoURL?: string;
+
+}
 
 const Navbar: React.FC = () => {
     const [activeLink, setActiveLink] = useState('Find Jobs');
     const navigate = useNavigate();
+    const { user } = useAuth() as { user: AppUser | null };
 
     const navLinks = [
         { label: 'Find Jobs', icon: <FaSearch size={14} />, path: '/jobs' },
@@ -18,10 +30,21 @@ const Navbar: React.FC = () => {
         navigate(path);
     };
 
+    const handleProfileNavigation = () => {
+        if (user) {
+            navigate('/profile');
+        } else {
+            navigate('/login');
+        }
+    };
+
+    const handleMobileMenuClick = () => {
+        user ? navigate('/dashboard/profile') : navigate('/login');
+    };
+
     return (
         <nav className="navbar-container">
             <div className="navbar-wrapper">
-
                 <div className="navbar-brand" onClick={() => handleNavigation('/')}>
                     <div className="logo-icon">J</div>
                     <span className="logo-text">JobConnect</span>
@@ -46,7 +69,7 @@ const Navbar: React.FC = () => {
                     ))}
                 </ul>
 
-                {/* Right - Actions */}
+
                 <div className="navbar-actions">
                     <button
                         className="nav-button btn-outline"
@@ -54,19 +77,34 @@ const Navbar: React.FC = () => {
                     >
                         Post a Job
                     </button>
+                    {user ? (
+                        <>
+                            <div className="notification-icon">
+                                <FaBell />
+                            </div>
+                            <div
+                                className="user-avatar"
+                                onClick={handleProfileNavigation}
+                            >
+                                {user.photoURL ? (
+                                    <img src={user.photoURL} alt="User profile" className="avatar-image" />
+                                ) : (
+                                    <FaUser className="avatar-icon" />
+                                )}
+                            </div>
+                        </>
+                    ) : (
+                        <button
+                            className="nav-button btn-primary"
+                            onClick={() => handleNavigation('/login')}
+                        >
+                            Sign In
+                        </button>
+                    )}
                     <button
-                        className="nav-button btn-primary"
-                        onClick={() => handleNavigation('/login')}
+                        className="mobile-menu-toggle"
+                        onClick={handleMobileMenuClick}
                     >
-                        Sign In
-                    </button>
-                    <div
-                        className="user-avatar"
-                        onClick={() => handleNavigation('/profile')}
-                    >
-                        <FaUser />
-                    </div>
-                    <button className="mobile-menu-toggle">
                         <FaBars />
                     </button>
                 </div>

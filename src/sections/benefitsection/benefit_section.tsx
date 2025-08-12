@@ -1,8 +1,10 @@
-
 import './benefit_section.css';
 import { FaCheckCircle, FaSearch, FaBriefcase } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
 export default function BenefitSection() {
+    const navigate = useNavigate();
+
     return (
         <section className="benefit-section">
             <div className="benefit-overlay">
@@ -33,7 +35,12 @@ export default function BenefitSection() {
                             </div>
                         </div>
 
-                        <button className="benefit-cta">Start Exploring Jobs</button>
+                        <button
+                            className="benefit-cta"
+                            onClick={() => navigate('/jobs')}
+                        >
+                            Start Exploring Jobs
+                        </button>
                     </div>
 
                     <img

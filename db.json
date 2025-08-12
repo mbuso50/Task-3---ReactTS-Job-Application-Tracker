@@ -1,0 +1,373 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "user1@example.com",
+      "password": "pass123"
+    },
+    {
+      "id": "2",
+      "email": "user2@example.com",
+      "password": "pass456"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "2",
+      "title": "Backend Developer (Node.js)",
+      "department": "IT",
+      "company": "DataSystems Ltd",
+      "location": "Cape Town",
+      "salary": "R80,000 - R110,000",
+      "type": "Full-time",
+      "experience": "3+ years",
+      "description": "Develop and maintain server-side applications using Node.js.",
+      "requirements": [
+        "Node.js and Express",
+        "Database systems (SQL/NoSQL)",
+        "Microservices architecture",
+        "Cloud platforms (AWS)"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Civil Engineer",
+      "department": "Engineering",
+      "company": "BuildRight Constructions",
+      "location": "Pretoria",
+      "salary": "R85,000 - R115,000",
+      "type": "Full-time",
+      "experience": "4+ years",
+      "description": "Design and oversee construction projects.",
+      "requirements": [
+        "BSc Civil Engineering",
+        "Professional registration (ECSA)",
+        "AutoCAD proficiency",
+        "Project management"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "HR Manager",
+      "department": "Human Resources",
+      "company": "TalentFirst",
+      "location": "Johannesburg",
+      "salary": "R95,000 - R130,000",
+      "type": "Full-time",
+      "experience": "6+ years",
+      "description": "Oversee all HR operations and strategy.",
+      "requirements": [
+        "HR degree/diploma",
+        "5+ years management experience",
+        "Labor law knowledge",
+        "Recruitment expertise"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Data Scientist",
+      "department": "IT",
+      "company": "AnalyticsPro",
+      "location": "Cape Town",
+      "salary": "R100,000 - R140,000",
+      "type": "Full-time",
+      "experience": "4+ years",
+      "description": "Develop machine learning models for business insights.",
+      "requirements": [
+        "Python/R programming",
+        "Machine learning frameworks",
+        "SQL and NoSQL databases",
+        "Statistical analysis"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Accountant",
+      "department": "Finance",
+      "company": "NumberCrunch",
+      "location": "Durban",
+      "salary": "R65,000 - R90,000",
+      "type": "Full-time",
+      "experience": "3+ years",
+      "description": "Manage financial records and reporting.",
+      "requirements": [
+        "Accounting degree",
+        "SAIPA/SAICA registration",
+        "Pastel/Sage experience",
+        "Tax knowledge"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Pharmacist",
+      "department": "Healthcare",
+      "company": "PharmaCare",
+      "location": "Port Elizabeth",
+      "salary": "R70,000 - R95,000",
+      "type": "Full-time",
+      "experience": "2+ years",
+      "description": "Dispense medications and provide pharmaceutical care.",
+      "requirements": [
+        "BPharm degree",
+        "Registered with SAPC",
+        "Retail pharmacy experience",
+        "Inventory management"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "DevOps Engineer",
+      "department": "IT",
+      "company": "CloudNative Solutions",
+      "location": "Remote",
+      "salary": "R110,000 - R150,000",
+      "type": "Full-time",
+      "experience": "5+ years",
+      "description": "Implement and maintain CI/CD pipelines.",
+      "requirements": [
+        "Docker/Kubernetes",
+        "AWS/Azure/GCP",
+        "Terraform/Ansible",
+        "Linux administration"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Investment Banker",
+      "department": "Finance",
+      "company": "Global Capital",
+      "location": "Johannesburg",
+      "salary": "R120,000 - R180,000",
+      "type": "Full-time",
+      "experience": "5+ years",
+      "description": "Advise clients on mergers and acquisitions.",
+      "requirements": [
+        "MBA preferred",
+        "5+ years IB experience",
+        "Financial modeling",
+        "Deal execution"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "UX Designer",
+      "department": "IT",
+      "company": "DigitalExperience",
+      "location": "Cape Town",
+      "salary": "R85,000 - R115,000",
+      "type": "Full-time",
+      "experience": "4+ years",
+      "description": "Design intuitive user interfaces and experiences.",
+      "requirements": [
+        "Figma/Sketch",
+        "User research",
+        "Prototyping",
+        "UI/UX principles"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Sales Executive",
+      "department": "Sales",
+      "company": "MarketLeaders",
+      "location": "Johannesburg",
+      "salary": "R60,000 + Commission",
+      "type": "Full-time",
+      "experience": "3+ years",
+      "description": "Drive sales and build client relationships.",
+      "requirements": [
+        "Proven sales record",
+        "Negotiation skills",
+        "CRM experience",
+        "Industry knowledge"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Mechanical Engineer",
+      "department": "Engineering",
+      "company": "PrecisionMech",
+      "location": "Pretoria",
+      "salary": "R90,000 - R125,000",
+      "type": "Full-time",
+      "experience": "4+ years",
+      "description": "Design mechanical systems and components.",
+      "requirements": [
+        "BSc Mechanical Eng",
+        "CAD/CAM software",
+        "FEA analysis",
+        "Manufacturing processes"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Content Writer",
+      "department": "Marketing",
+      "company": "WordCraft",
+      "location": "Remote",
+      "salary": "R45,000 - R70,000",
+      "type": "Full-time",
+      "experience": "2+ years",
+      "description": "Create engaging content for digital platforms.",
+      "requirements": [
+        "Excellent writing skills",
+        "SEO knowledge",
+        "Content management",
+        "Research skills"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Cybersecurity Specialist",
+      "department": "IT",
+      "company": "SecureNet",
+      "location": "Johannesburg",
+      "salary": "R130,000 - R170,000",
+      "type": "Full-time",
+      "experience": "5+ years",
+      "description": "Protect systems from cyber threats.",
+      "requirements": [
+        "CISSP/CISM certified",
+        "Network security",
+        "Penetration testing",
+        "Security frameworks"
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Graphic Designer",
+      "department": "Creative",
+      "company": "VisualImpact",
+      "location": "Cape Town",
+      "salary": "R55,000 - R80,000",
+      "type": "Full-time",
+      "experience": "3+ years",
+      "description": "Create visual concepts for branding and marketing.",
+      "requirements": [
+        "Adobe Creative Suite",
+        "Portfolio required",
+        "Branding knowledge",
+        "Print/digital design"
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Operations Manager",
+      "department": "Management",
+      "company": "EfficientOps",
+      "location": "Durban",
+      "salary": "R95,000 - R135,000",
+      "type": "Full-time",
+      "experience": "6+ years",
+      "description": "Oversee daily business operations.",
+      "requirements": [
+        "Business administration",
+        "Process improvement",
+        "Team leadership",
+        "Budget management"
+      ]
+    },
+    {
+      "id": "20",
+      "title": "AI Engineer",
+      "department": "IT",
+      "company": "FutureTech",
+      "location": "Remote",
+      "salary": "R140,000 - R190,000",
+      "type": "Full-time",
+      "experience": "5+ years",
+      "description": "Develop artificial intelligence solutions.",
+      "requirements": [
+        "Machine learning",
+        "Python/TensorFlow",
+        "Neural networks",
+        "NLP/Computer Vision"
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Audit Manager",
+      "department": "Finance",
+      "company": "TrueView Auditors",
+      "location": "Johannesburg",
+      "salary": "R110,000 - R150,000",
+      "type": "Full-time",
+      "experience": "6+ years",
+      "description": "Lead financial audits and ensure compliance.",
+      "requirements": [
+        "CA(SA) qualification",
+        "Audit experience",
+        "IFRS knowledge",
+        "Team management"
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Physiotherapist",
+      "department": "Healthcare",
+      "company": "ActiveLife Clinic",
+      "location": "Pretoria",
+      "salary": "R75,000 - R100,000",
+      "type": "Full-time",
+      "experience": "3+ years",
+      "description": "Provide rehabilitation services to patients.",
+      "requirements": [
+        "BSc Physiotherapy",
+        "HPCSA registration",
+        "Musculoskeletal experience",
+        "Rehabilitation techniques"
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Product Manager",
+      "department": "Management",
+      "company": "InnovateTech",
+      "location": "Cape Town",
+      "salary": "R120,000 - R160,000",
+      "type": "Full-time",
+      "experience": "5+ years",
+      "description": "Lead product development from conception to launch.",
+      "requirements": [
+        "Product lifecycle",
+        "Market research",
+        "Agile methodologies",
+        "Stakeholder management"
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Electrical Engineer",
+      "department": "Engineering",
+      "company": "PowerGrid Solutions",
+      "location": "Johannesburg",
+      "salary": "R95,000 - R130,000",
+      "type": "Full-time",
+      "experience": "4+ years",
+      "description": "Design electrical systems and components.",
+      "requirements": [
+        "BSc Electrical Eng",
+        "ECSA registration",
+        "AutoCAD Electrical",
+        "Power systems"
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Business Analyst",
+      "department": "Consulting",
+      "company": "StrategyFirst",
+      "location": "Durban",
+      "salary": "R85,000 - R120,000",
+      "type": "Full-time",
+      "experience": "4+ years",
+      "description": "Analyze business processes and recommend improvements.",
+      "requirements": [
+        "Process mapping",
+        "Requirements gathering",
+        "Data analysis",
+        "Stakeholder engagement"
+      ]
+    }
+  ]
+}

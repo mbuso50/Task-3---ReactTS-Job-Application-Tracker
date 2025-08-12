@@ -1,0 +1,29 @@
+.status-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+.status-item {
+  flex: 1;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+}
+
+.status-item span:first-child {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.status-item span:last-child {
+  font-size: 24px;
+}
+
+.applied { background-color: #FFA500; }
+.interviewed { background-color: #4CAF50; }
+.rejected { background-color: #F44336; }
