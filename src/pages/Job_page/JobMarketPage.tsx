@@ -26,6 +26,7 @@ const JobMarket = () => {
         const fetchJobs = async () => {
             try {
                 const response = await fetch('../../db.json');
+                if (!response.ok) throw new Error('Failed to fetch jobs');
                 const data = await response.json();
                 setJobs(data.jobs || []);
             } catch (error) {
@@ -38,7 +39,9 @@ const JobMarket = () => {
 
     const handleApply = (jobId: string) => {
 
+        console.log(`Applying to job ${jobId}`);
         navigate('/dashboard');
+
     };
 
     if (selectedJob) {
@@ -87,18 +90,20 @@ const JobMarket = () => {
                         </ul>
                     </div>
 
-                    <button
-                        className="apply-button"
-                        onClick={() => handleApply(selectedJob.id)}
-                    >
-                        Apply Now
-                    </button>
-                    <button
-                        className="back-button"
-                        onClick={() => setSelectedJob(null)}
-                    >
-                        Back to Jobs
-                    </button>
+                    <div className="job-actions">
+                        <button
+                            className="apply-button"
+                            onClick={() => handleApply(selectedJob.id)}
+                        >
+                            Apply Now
+                        </button>
+                        <button
+                            className="back-button"
+                            onClick={() => setSelectedJob(null)}
+                        >
+                            Back to Jobs
+                        </button>
+                    </div>
                 </div>
                 <Footer />
             </>

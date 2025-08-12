@@ -20,7 +20,7 @@ const JobCard = ({ job, onDelete, onClick }: JobCardProps) => {
     return (
         <div className="job-card" onClick={onClick}>
             <div className="job-card-header">
-                <h3>{job.role}</h3>
+                <h3>{job.employmentType}</h3>
                 <span className={`status-badge ${getStatusColor()}`}>
                     {job.status}
                 </span>

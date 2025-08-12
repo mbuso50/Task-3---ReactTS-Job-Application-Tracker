@@ -3,9 +3,6 @@ import './StatusSummary.css';
 
 const StatusSummary = ({ jobs }: { jobs: Job[] }) => {
 
-    interface StatusSummaryProps {
-        jobs: Job[];
-    }
     const statusCounts = {
         Applied: jobs.filter(job => job.status === 'Applied').length,
         Interviewed: jobs.filter(job => job.status === 'Interviewed').length,

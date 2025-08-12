@@ -10,6 +10,7 @@ export interface JobPosting {
     id: string;
     userId: string;
     title: string;
+
     company: string;
     status: JobPostingStatus;
     date: string;

@@ -10,7 +10,7 @@ interface JobFormProps {
 const JobForm = ({ onSubmit, onCancel }: JobFormProps) => {
     const [formData, setFormData] = useState<Omit<Job, 'id'>>({
         company: '',
-        role: '',
+        title: '',
         status: 'Applied',
         date: new Date().toLocaleDateString('en-CA'),
         userId: '',
@@ -69,7 +69,7 @@ const JobForm = ({ onSubmit, onCancel }: JobFormProps) => {
                 <input
                     type="text"
                     name="role"
-                    value={formData.role}
+                    value={formData.title}
                     onChange={handleChange}
                     required
                 />
